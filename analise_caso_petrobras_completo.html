@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise do Caso Petrobras: Visões Comparadas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* CONFIGURAÇÕES GERAIS E RESPONSIVIDADE */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            font-family: 'Roboto', sans-serif;
+            color: #334155;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            padding: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Faixa superior institucional */
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 8px;
+            background: linear-gradient(90deg, #004085, #001B3D);
+        }
+
+        /* Marca d'água de balança no fundo */
+        .watermark {
+            position: absolute;
+            right: 40px;
+            bottom: 40px;
+            font-size: 350px;
+            color: rgba(0, 27, 61, 0.012);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* CABEÇALHO DA PÁGINA ANEXADA */
+        .header-section {
+            margin-bottom: 40px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 20px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .main-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: #001B3D;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            font-weight: 500;
+            color: #64748B;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        /* ESTRUTURA DA TABELA EXPANDIDA */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            z-index: 1;
+            position: relative;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2e8f0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        thead th {
+            color: white;
+            padding: 18px 24px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            width: 50%;
+        }
+
+        thead th.intervencionista {
+            background-color: #004085;
+        }
+
+        thead th.liberal {
+            background-color: #001B3D;
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        tbody td {
+            padding: 24px;
+            font-size: 15px;
+            line-height: 1.6;
+            vertical-align: top;
+            color: #334155;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        tbody td.liberal-cell {
+            border-left: 1px solid #e2e8f0;
+        }
+
+        /* ESTILIZAÇÃO DOS TÓPICOS INTERNOS */
+        .category-header {
+            display: inline-block;
+            font-weight: 700;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #475569;
+            margin-bottom: 10px;
+            background-color: #e2e8f0;
+            padding: 3px 10px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .topic-title {
+            font-size: 16px;
+            color: #001B3D;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        ul {
+            list-style-type: none;
+        }
+
+        li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 18px;
+        }
+
+        li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        .intervencionista-cell li::before {
+            color: #004085;
+        }
+
+        .liberal-cell li::before {
+            color: #001B3D;
+        }
+
+        /* RODAPÉ DO DOCUMENTO */
+        .footer-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            color: #94A3B8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 1;
+            position: relative;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <i class="fa-solid fa-scale-balanced watermark"></i>
+    
+    <div class="header-section">
+        <h1 class="main-title">Análise do Caso Petrobras</h1>
+        <div class="subtitle">Visões Comparadas</div>
+    </div>
+    
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th class="intervencionista"><i class="fa-solid fa-hand-holding-hand"></i> Visão Intervencionista</th>
+                    <th class="liberal"><i class="fa-solid fa-chart-line"></i> Visão Liberal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- LINHA 1: PROPRIEDADE E CONTROLE -->
+                <tr>
+                    <td class="intervencionista-cell">
+                        <span class="category-header">Eixo Estrutural</span>
+                        <span class="topic-title">Propriedade e Controle Estatal</span>
+                        <ul>
+                            <li><strong>Domínio do Subsolo:</strong> O subsolo pertence juridicamente ao Estado, conforme estabelecido pelo Código de Minas de 1934.</li>
+                            <li><strong>Criação do Monopólio:</strong> A instituição do monopólio estatal absoluto pela Lei nº 2.004/1953 serviu para retirar a extração e o refino do controle de corporações privadas estrangeiras (as Sete Irmãs).</li>
+                            <li><strong>Centralidade no Pré-Sal:</strong> A Lei da Partilha (Lei nº 12.351/2010) buscou retomar o controle estratégico da União sobre as novas reservas, fixando a Petrobras como operadora única (com participação mínima de 30%) e instituindo a estatal PPSA para gerir o óleo-lucro.</li>
+                            <li><strong>Mecanismo de Cessão Onerosa:</strong> A aprovação da Lei nº 12.276/2010 autorizou a exploração direta de 5 bilhões de barris de petróleo pela estatal sem a necessidade de procedimentos licitatórios.</li>
+                        </ul>
+                    </td>
+                    <td class="liberal-cell">
+                        <span class="category-header">Eixo Estrutural</span>
+                        <span class="topic-title">Abertura de Mercado e Concorrência</span>
+                        <ul>
+                            <li><strong>Quebra do Monopólio Jurídico:</strong> A promulgação da Emenda Constitucional nº 9/1995 flexibilizou o monopólio, passando a permitir que a União contrate empresas privadas para atividades do setor.</li>
+                            <li><strong>Regime de Concessão:</strong> A Lei do Petróleo (Lei nº 9.478/1997) institucionalizou os leilões de blocos exploratórios e a livre concorrência por meio da criação da Agência Nacional do Petróleo (ANP).</li>
+                            <li><strong>Fim da Operação Exclusiva:</strong> A aprovação da Lei nº 13.365/2016 revogou a obrigação da Petrobras de atuar como operadora única em todos os blocos do Pré-Sal, abrindo o mercado para petrolíferas estrangeiras operarem de forma autônoma.</li>
+                            <li><strong>Estratégia de Desinvestimento:</strong> Promoção da venda direta de ativos logísticos, refinarias e subsidiárias integrais, a exemplo do processo de privatização da BR Distribuidora.</li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <!-- LINHA 2: GESTÃO DE PREÇOS -->
+                <tr>
+                    <td class="intervencionista-cell">
+                        <span class="category-header">Eixo Econômico</span>
+                        <span class="topic-title">Função Social e Estabilização</span>
+                        <ul>
+                            <li><strong>Blindagem Macroeconômica:</strong> Utilização da estrutura da companhia petrolífera para mitigar o impacto de choques internacionais e volatilidades externas de preços no ambiente interno.</li>
+                            <li><strong>Amortecimento ao Consumidor:</strong> Política voltada a evitar o repasse automático e abrupto das flutuações do barril de petróleo ao consumidor final de combustíveis.</li>
+                            <li><strong>Combate a Oligopólios:</strong> Intervenção regulatória e operacional direta nos elos de refino e distribuição para coibir a formação de cartéis e proteger a cadeia nacional de transporte rodoviário.</li>
+                        </ul>
+                    </td>
+                    <td class="liberal-cell">
+                        <span class="category-header">Eixo Econômico</span>
+                        <span class="topic-title">Alocação por Fundamentos de Mercado</span>
+                        <ul>
+                            <li><strong>Submissão a Ciclos Eleitorais:</strong> A precificação controlada pelo governo expõe a empresa a decisões baseadas em calendários políticos e de contenção artificial de inflação, ignorando os custos reais.</li>
+                            <li><strong>Rombo Financeiro Estrutural:</strong> O represamento de preços promovido entre 2011 e 2014 gerou um prejuízo estimado de cerca de R$ 100 bilhões especificamente na área de Abastecimento da companhia.</li>
+                            <li><strong>Crise de Crédito e Endividamento:</strong> Os prejuízos operacionais acarretaram o rebaixamento da nota de crédito por agências de risco (como Moody's e S&P) e a perda do Grau de Investimento, transformando a estatal na petroleira mais endividada do mundo e forçando o direcionamento de lucros para o pagamento de juros de dívida em detrimento de investimentos em exploração.</li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <!-- LINHA 3: DESTINAÇÃO E IMPACTO SOCIAL -->
+                <tr>
+                    <td class="intervencionista-cell">
+                        <span class="category-header">Eixo Social</span>
+                        <span class="topic-title">Financiamento do Desenvolvimento</span>
+                        <ul>
+                            <li><strong>Vinculação Constitucional de Recursos:</strong> Garantia de repasses obrigatórios de receitas à sociedade, regulamentados pela Lei nº 12.858/2013, que vinculou 75% dos royalties do petróleo e do óleo-lucro para a Educação e 25% para a Saúde.</li>
+                            <li><strong>Retenção de Superávits Lineares:</strong> Manutenção de receitas recorrentes ao patrimônio público, destacando os lucros anuais da BR Distribuidora na ordem de R$ 3 a R$ 5 bilhões antes de sua venda definitiva.</li>
+                            <li><strong>Abastecimento Integrado Nacional:</strong> Preservação de postos de atendimento e rotas logísticas socialmente necessárias em municípios e regiões isoladas, mesmo sem atratividade ou margem de lucro.</li>
+                        </ul>
+                    </td>
+                    <td class="liberal-cell">
+                        <span class="category-header">Eixo Social</span>
+                        <span class="topic-title">Eliminação de Custos Ocultos e Eficiência</span>
+                        <ul>
+                            <li><strong>Fim da Carga de "Bitributação Indireta":</strong> Extinção do modelo onde o cidadão financia a estatal duplamente: de forma direta na bomba e de forma indireta via impostos orçamentários usados para capitalizações estatais.</li>
+                            <li><strong>Desoneração do Orçamento Público:</strong> A transferência de controle elimina a necessidade de aportes ou socorros financeiros com recursos do Tesouro, liberando a arrecadação de impostos gerais para as funções essenciais do Estado.</li>
+                            <li><strong>Dinamização de Mercados Locais:</strong> Venda de ativos marginais, campos terrestres e águas rasas (frequentemente abandonados pela holding) para operadoras de médio porte, reduzindo custos operacionais e reativando empregos e royalties em economias regionais estagnadas.</li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <!-- LINHA 4: GOVERNANÇA E FUTURO -->
+                <tr>
+                    <td class="intervencionista-cell">
+                        <span class="category-header">Eixo Institucional</span>
+                        <span class="topic-title">Blindagem Normativa e Matriz de Longo Prazo</span>
+                        <ul>
+                            <li><strong>Regulação Interna Estrita:</strong> Defesa dos parâmetros estabelecidos pela Lei das Estatais (Lei nº 13.303/2016) como mecanismos suficientes para assegurar a conformidade, a governança e a integridade da administração pública.</li>
+                            <li><strong>Soberania Energética Permanente:</strong> Manutenção das rédeas do Estado sobre as principais matrizes energéticas para assegurar autonomia decisória no planejamento estratégico de longo prazo do país.</li>
+                        </ul>
+                    </td>
+                    <td class="liberal-cell">
+                        <span class="category-header">Eixo Institucional</span>
+                        <span class="topic-title">Mitigação de Riscos de Gestão e Transição Verde</span>
+                        <ul>
+                            <li><strong>Alinhamento a Resultados Globais:</strong> Utilização dos preceitos da Lei das Estatais e da Resolução CNPE nº 02/2017 como ferramentas para moldar a venda fracionada de subsidiárias, blindando os ativos do risco iminente de aparelhamento político e ciclos corporativos antieconômicos.</li>
+                            <li><strong>Custo de Oportunidade do Ativo Fóssil:</strong> Diante do avanço da agenda internacional de descarbonização, a retenção de uma grande estrutura fóssil representa risco de obsolescência em um horizonte de 30 anos. A monetização imediata via privatização garante recursos no presente para o financiamento e posicionamento do país na transição para fontes de energia limpa.</li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="footer-bar">
+        <span>Painel de Análise Acadêmica</span>
+        <span>Direito Econômico & Ordem Constitucional</span>
+    </div>
+</div>
+
+</body>
+</html>
